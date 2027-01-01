@@ -66,7 +66,13 @@ The extracted data is validated using Pydantic and stored automatically in Postg
 
 ---
 
-## 2. Smart PDF Question Answering (RAG)
+## 2. AI Agent
+
+`POST /agent` runs a LangGraph agent that combines a database search tool with PDF retrieval and answers in Arabic. Calls are traced with Langfuse.
+
+---
+
+## 3. Smart PDF Question Answering (RAG)
 
 Administrators upload official PDF documents.
 
@@ -242,6 +248,8 @@ Grounded Answer
 - Groq API
 - Hugging Face Inference API
 - LangChain
+- LangGraph
+- Langfuse
 - Llama 3
 
 ## Frontend
@@ -268,7 +276,9 @@ Applied-Technology-Schools/
 │   ├── models.py
 │   ├── schemas.py
 │   ├── llm_service.py
-│   └── rag_service.py
+│   ├── rag_service.py
+│   ├── agent_service.py
+│   └── utils.py
 │
 ├── frontend/
 │   └── app_frontend.py
@@ -314,9 +324,9 @@ API_KEY="your_super_secret_admin_api_key"
 ## Clone Repository
 
 ```bash
-git clone https://github.com/your-username/Applied-Technology-Schools.git
+git clone https://github.com/Mohab209/Applied-Technology-Schools-Management-System-.git
 
-cd Applied-Technology-Schools
+cd Applied-Technology-Schools-Management-System-
 ```
 
 ---
@@ -345,13 +355,18 @@ source venv/bin/activate
 
 ```bash
 pip install -r requirements.txt
+pip install streamlit requests   # for the frontend
 ```
 
 ---
 
 ## Configure Environment Variables
 
-Create a `.env` file in the project root.
+Copy `.env.example` to `.env` and fill it in. The database needs the pgvector extension:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+```
 
 ---
 
@@ -372,7 +387,7 @@ http://127.0.0.1:8000/docs
 ## Run Streamlit
 
 ```bash
-streamlit run frontend/streamlit_app.py
+streamlit run frontend/app_frontend.py
 ```
 
 ---
@@ -405,7 +420,7 @@ https://your-backend.up.railway.app
 Deploy
 
 ```
-frontend/streamlit_app.py
+frontend/app_frontend.py
 ```
 
 Configure Secrets:
