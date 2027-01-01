@@ -1,5 +1,7 @@
 # 🎓 Applied Technology Schools Management & Smart RAG System
 
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-555555?style=flat-square) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-555555?style=flat-square)
+
 A production-ready **Full-Stack AI-powered Web Application** for managing, searching, and extracting information about Egypt's **Applied Technology Schools**.
 
 The platform combines **FastAPI**, **PostgreSQL**, **Vector Search (pgvector)**, **Large Language Models (LLMs)**, and **Retrieval-Augmented Generation (RAG)** to automate school data management and provide an intelligent document-based assistant.
@@ -285,7 +287,6 @@ Applied-Technology-Schools/
 │
 ├── requirements.txt
 ├── Dockerfile
-├── .env.example
 └── README.md
 ```
 
@@ -362,7 +363,7 @@ pip install streamlit requests   # for the frontend
 
 ## Configure Environment Variables
 
-Copy `.env.example` to `.env` and fill it in. The database needs the pgvector extension:
+Create a `.env` file in the project root with the variables listed above (the agent also uses the `LANGFUSE_*` keys). The database needs the pgvector extension:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
@@ -469,16 +470,6 @@ http://127.0.0.1:8000/redoc
 
 ---
 
-# 👨‍💻 Developed By
+**Mohab Ahmed** · Junior Data Analyst | Data Analysis Instructor | PL-300
 
-**Mohab Ahmed**
-
-Data Analyst | AI & Data Analysis Student
-
-GitHub
-
-https://github.com/Mohab209
-
-LinkedIn
-
-https://www.linkedin.com/in/mohabhigazy
+[LinkedIn](https://www.linkedin.com/in/mohabhigazy) · [More projects](https://github.com/Mohab209)
